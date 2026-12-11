@@ -12,7 +12,16 @@ html{
 body{
     color: #DEB887;
     background: #2F4F4F;
-}  
+    overflow-x: hidden;
+}
+
+img{
+    max-width: 100%;
+}
+
+section{
+    scroll-margin-top: 80px;
+}
 
 .cabecalho{
     position: fixed;
@@ -143,8 +152,8 @@ body{
 }
 
 .inicio-botoes a:hover{
+    background: #FFE4C4;
     color: #2F4F4F;
-    border-radius: #2F4F4F
 }
 
 .sobre{
@@ -246,7 +255,7 @@ body{
 
 .cartoes-projetos{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 35px;
     max-width: 1200px;
     margin: 0 auto;
@@ -356,7 +365,7 @@ body{
     border: none;
     cursor: pointer;
     font-size: 0.95rem;
-    transition: background 0.3s ease, trasnform 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .btn-whatsapp:hover{
@@ -421,30 +430,92 @@ body{
   }
 }
 
-@media (max-windth: 768px){
+/* ===== Notebooks e tablets em paisagem (até 1024px) ===== */
+@media (max-width: 1024px){
 
     .cabecalho{
-        padding: 15px 5%;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .logo{
-        font-size: 22px;
-        text-align: center;
+        padding: 20px 5%;
     }
 
     .navbar a{
+        margin-left: 20px;
         font-size: 16px;
-        margin-left: 0;
-        margin: 5px 10px
+    }
+
+    .inicio{
+        padding: 90px 5% 0;
+        gap: 30px;
+    }
+
+    .inicio-texto h1{
+        font-size: 44px;
+    }
+
+    .inicio-texto h3{
+        font-size: 26px;
+    }
+
+    .inicio-texto p{
+        font-size: 18px;
+    }
+
+    .sobre{
+        padding: 60px 5%;
+    }
+
+    .texto-sobre h2{
+        font-size: 44px;
+    }
+
+    .texto-sobre p{
+        font-size: 18px;
+    }
+}
+
+/* ===== Tablets e celulares (até 768px) ===== */
+@media (max-width: 768px){
+
+    section{
+        scroll-margin-top: 110px;
+    }
+
+    .cabecalho{
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .logo{
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .navbar{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a{
+        font-size: 15px;
+        margin: 4px 10px;
     }
 
     .inicio {
-    flex-direction: column;
-    height: auto;
-    padding: 120px 5% 40px;
-    text-align: center;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 130px 5% 40px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .img-fundo{
+        justify-content: center;
+    }
+
+    .img-fundo img{
+        max-width: 280px;
     }
 
     .inicio-texto {
@@ -459,7 +530,7 @@ body{
         font-size: 22px;
     }
 
-    .inicio-textot p {
+    .inicio-texto p {
         font-size: 16px;
     }
 
@@ -467,6 +538,10 @@ body{
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
+    }
+
+    .inicio-botoes a{
+        margin: 25px 8px 0;
     }
 
     .sobre {
@@ -477,16 +552,17 @@ body{
 
     .texto-sobre h2 {
         font-size: 36px;
+        margin-bottom: 15px;
     }
 
     .texto-sobre p {
         font-size: 16px;
+        line-height: 1.5;
         margin: 0 auto 2rem;
     }
 
     .sobre-img img {
         max-width: 250px;
-        padding-bottom: 0;
         margin: 0 auto;
     }
 
@@ -495,12 +571,17 @@ body{
     }
 
     .skills {
-        gap: 25px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 20px;
     }
 
     .skill {
-        width: 100%;
-        max-width: 260px;
+        padding: 20px 10px;
+    }
+
+    .skill i{
+        font-size: 48px;
     }
 
     .projetos {
@@ -521,6 +602,51 @@ body{
 
     .rodape {
         font-size: 12px;
+        padding: 20px 5%;
     }
 }
 
+/* ===== Celulares pequenos (até 480px) ===== */
+@media (max-width: 480px){
+
+    .navbar a{
+        font-size: 14px;
+        margin: 3px 7px;
+    }
+
+    .inicio{
+        padding-top: 140px;
+    }
+
+    .img-fundo img{
+        max-width: 220px;
+    }
+
+    .inicio-texto h1 {
+        font-size: 30px;
+    }
+
+    .inicio-texto h3 {
+        font-size: 18px;
+    }
+
+    .texto-sobre h2,
+    .habilidades h2,
+    .projetos h2,
+    .contato h2 {
+        font-size: 28px;
+    }
+
+    .texto-sobre p{
+        text-align: left;
+    }
+
+    .skills{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .skill i{
+        font-size: 40px;
+    }
+}
